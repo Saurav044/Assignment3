@@ -1,0 +1,56 @@
+[
+  {
+    "id": "early-reports",
+    "title": "Early reports off Florida",
+    "startYear": 1985,
+    "endYear": 1999,
+    "defaultYear": 1985,
+    "bounds": [-83, 24, -77, 29],
+    "highlightIds": [261964],
+    "annotation": "An approximate 1985 record places lionfish off Dania, Florida. An early sighting tells us where someone saw a fish, but cannot establish the invasion's starting point.",
+    "sources": [
+      "https://nas.er.usgs.gov/queries/factsheet.aspx?SpeciesID=963",
+      "https://www.usgs.gov/news/genetics-helps-unravel-invasive-lionfish-introduction-scenarios"
+    ]
+  },
+  {
+    "id": "atlantic",
+    "title": "Reports along the western Atlantic",
+    "startYear": 2000,
+    "endYear": 2005,
+    "defaultYear": 2005,
+    "bounds": [-86, 23, -60, 44],
+    "highlightIds": [251819, 250326],
+    "annotation": "Reports now reach beyond southeast Florida. Compare a 2000 wreck sighting off North Carolina with a 2004 report in Bermuda.",
+    "sources": [
+      "https://pubs.usgs.gov/publication/70003597"
+    ]
+  },
+  {
+    "id": "caribbean",
+    "title": "Reports spread across the Caribbean",
+    "startYear": 2006,
+    "endYear": 2009,
+    "defaultYear": 2009,
+    "bounds": [-93, 7, -59, 29],
+    "highlightIds": [244380, 262472],
+    "annotation": "Explore reports farther south, including a 2007 record at a wreck in the Bahamas and a 2009 record at Pollito Reef in Costa Rica. These are examples of documented locations, not a route traced by individual fish.",
+    "sources": [
+      "https://pubs.usgs.gov/publication/70003597"
+    ]
+  },
+  {
+    "id": "reef-impact",
+    "title": "A wider footprint and why reef fish matter",
+    "startYear": 2010,
+    "endYear": 2019,
+    "defaultYear": 2019,
+    "bounds": [-99, 5, -55, 45],
+    "highlightIds": [265590, 1529791],
+    "annotation": "By the final chapter, the record footprint includes the Atlantic, Caribbean and Gulf. In a separate five-week Bahamas patch-reef experiment, reefs with lionfish saw 79% lower recruitment of native fishes on average. This was an experimental result, not a regionwide estimate of fish loss or coral damage.",
+    "sources": [
+      "https://pubs.usgs.gov/publication/70003594",
+      "https://doi.org/10.3354/meps07620"
+    ]
+  }
+]

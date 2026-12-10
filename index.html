@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e7">
+  <meta name="description" content="Step through 35 years of reported lionfish sightings in the western Atlantic, Caribbean and Gulf.">
+  <title>Lionfish Across the Atlantic</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="vendor/d3.v7.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead shell">
+    <span class="masthead-title"><span class="brand-mark" aria-hidden="true">✳</span> INVASION ATLAS</span>
+    <span class="masthead-detail">CMSC471 · Assignment 3</span>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Western Atlantic · Caribbean · Gulf</p>
+      <h1 id="page-title">Lionfish Across <i>the Atlantic</i></h1>
+      <p class="lede">Native to the Indo-Pacific, lionfish were reported off Florida in 1985. Step through the records to see how their reported range expanded across the Atlantic, Caribbean and Gulf by 2019.</p>
+    </section>
+    <p id="loading" role="status">Loading the map and USGS sightings…</p>
+    <section id="explorer" class="explorer" aria-label="Interactive lionfish story" hidden>
+      <aside class="story" aria-labelledby="chapter-title">
+        <div class="story-top">
+          <p class="eyebrow">01 / The story</p>
+          <div id="chapter-tabs" class="chapter-tabs" role="group" aria-label="Jump to a chapter"></div>
+        </div>
+        <div class="story-copy">
+          <p class="chapter-period" id="chapter-period"></p>
+          <h2 id="chapter-title"></h2>
+          <p id="chapter-annotation"></p>
+        <nav class="chapter-navigation" aria-label="Step through the story">
+          <button id="prev-chapter" class="button secondary" type="button"><span aria-hidden="true">←</span> Previous</button>
+          <button id="next-chapter" class="button primary" type="button">Next chapter <span aria-hidden="true">→</span></button>
+        </nav>
+          <div id="highlights" class="highlights"></div>
+          <div id="chapter-sources" class="chapter-sources"></div>
+        </div>
+      </aside>
+      <div class="viz">
+        <div class="map-toolbar">
+          <div class="map-title">
+            <p class="eyebrow">02 / The map</p>
+            <h2>Reported sightings <span id="view-year"></span></h2>
+          </div>
+          <div class="segmented" role="group" aria-label="Map time range">
+            <button type="button" id="mode-cumulative" aria-pressed="true">Through year</button>
+            <button type="button" id="mode-year" aria-pressed="false">This year only</button>
+          </div>
+        </div>
+        <div class="map-figure">
+          <div id="map-frame" class="map-frame">
+            <svg id="map" viewBox="0 0 780 435" role="img" aria-labelledby="map-svg-title map-svg-desc">
+              <title id="map-svg-title">Map of reported lionfish sightings</title>
+              <desc id="map-svg-desc">Map of the western Atlantic, Caribbean and Gulf. Use the timeline or chapter buttons to change the year. Use the map buttons to zoom or return to the chapter view. Chapter report buttons show individual records.</desc>
+              <defs><clipPath id="map-clip"><rect width="780" height="435"></rect></clipPath></defs>
+              <g clip-path="url(#map-clip)">
+                <g id="geography"></g>
+                <g id="observation-layer">
+                  <path id="earlier-dots" class="earlier-dots"></path>
+                  <path id="current-dots" class="current-dots"></path>
+                </g>
+                <g id="place-labels" aria-hidden="true"></g>
+                <circle id="record-ring" class="record-ring" r="8" visibility="hidden"></circle>
+              </g>
+            </svg>
+            <div class="map-controls" role="group" aria-label="Map navigation">
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+              <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+              <button type="button" id="reset-map" title="Return to the current chapter's map view">Reset view</button>
+              <button type="button" id="overview-map" title="Show the full study area">Full map</button>
+            </div>
+            <p id="map-message" class="map-message" hidden></p>
+            <div id="tooltip" class="tooltip" aria-hidden="true" hidden></div>
+          </div>
+          <div class="map-caption">
+            <div class="legend" aria-label="Map color legend">
+              <span><i class="dot dot-current" aria-hidden="true"></i><span id="legend-current">Selected year</span></span>
+              <span id="legend-earlier"><i class="dot dot-earlier" aria-hidden="true"></i> Earlier years</span>
+            </div>
+            <span class="map-instruction">Drag to pan · Hover or tap a dot</span>
+          </div>
+          <div class="record-detail" id="record-detail" role="status">Choose a featured report or tap a dot to inspect a record.</div>
+        </div>
+        <div class="timeline" aria-labelledby="timeline-title">
+          <div class="timeline-heading">
+            <div>
+              <p class="eyebrow">03 / The timeline</p>
+              <h2 id="timeline-title">Records by year</h2>
+            </div>
+            <div id="counts" class="counts" aria-live="polite"><strong id="year-count"></strong><span id="cumulative-count"></span></div>
+          </div>
+          <div id="timeline-chart" class="timeline-chart"></div>
+          <div class="time-controls">
+            <button id="prev-year" class="button year-button" type="button" aria-label="Previous year">←</button>
+            <div class="slider-wrap">
+              <label for="year-slider" class="visually-hidden">Sightings year</label>
+              <input id="year-slider" type="range" step="1">
+              <div class="year-labels"><span id="first-year"></span><output id="slider-year" for="year-slider"></output><span id="last-year"></span></div>
+            </div>
+            <button id="next-year" class="button year-button" type="button" aria-label="Next year">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="notes" aria-labelledby="notes-title">
+      <div>
+        <p class="eyebrow">Reading the data</p>
+        <h2 id="notes-title">A record is a report.</h2>
+        <p>Reports depend on where people looked and what they submitted. A year with few records can reflect less reporting. The map does not measure lionfish population, travel routes, or coral damage.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Sources &amp; methods</p>
+        <p id="data-summary"></p>
+        <p><a href="https://www.arcgis.com/home/item.html?id=fc6169aa4b39413fb9cca40bb81b57b3">USGS NAS sightings via GCOOS</a> · <a href="https://www.naturalearthdata.com/">Natural Earth basemap</a> · <a href="https://www.usgs.gov/media/images/reported-lionfish-sightings-animated-map-1985-2020">USGS animation</a> · <a href="https://doi.org/10.3354/meps07620">Bahamas reef study</a></p>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer">Lionfish Across the Atlantic <span>·</span> First draft</footer>
+</body>
+</html>

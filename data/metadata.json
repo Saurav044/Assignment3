@@ -1,0 +1,33 @@
+{
+  "source": "USGS Nonindigenous Aquatic Species database via GCOOS ArcGIS snapshot",
+  "layer": "https://services1.arcgis.com/qr14biwnHA6Vis6l/arcgis/rest/services/Lionfish_Observations_1985_2015_WM/FeatureServer/0",
+  "downloaded_on_utc": "2026-12-10",
+  "year_range": [
+    1985,
+    2019
+  ],
+  "study_bounds_wsen": [
+    -99,
+    5,
+    -55,
+    45
+  ],
+  "basemap_bounds_wsen": [
+    -137,
+    -12,
+    -18,
+    61
+  ],
+  "source_records": 11647,
+  "mapped_records": 11642,
+  "excluded_records": {
+    "invalid_or_missing_coordinates": 4,
+    "outside_study_bounds": 1
+  },
+  "mapped_records_by_coordinate_accuracy": {
+    "Approximate": 2115,
+    "Accurate": 9526,
+    "Centroid": 1
+  },
+  "unit": "One source occurrence record; not a fish, population estimate, or reef health measurement."
+}
