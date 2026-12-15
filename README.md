@@ -1,9 +1,8 @@
 # Lionfish Across the Atlantic
 
-**CMSC471 · Assignment 3 · Canvas Group 13  
+**CMSC471 · Assignment 3 · Canvas Group 13**  
 **Team:** Saurav Pandey, John Du, Manato Nakatani 
-**Live demo:** [GitHub Pages URL]  
-**Source repository:** [GitHub repository URL]
+**Live demo:** [GitHub Pages URL] 
 
 ## Project overview
 
@@ -47,7 +46,7 @@ In `app.js`, `init()` loads the CSV and JSON files and builds both views. When a
 
 ## Data and sources
 
-The sightings come from the [USGS Nonindigenous Aquatic Species database](https://nas.er.usgs.gov/queries/factsheet.aspx?SpeciesID=963) via the [GCOOS ArcGIS layer](https://www.arcgis.com/home/item.html?id=fc6169aa4b39413fb9cca40bb81b57b3). The timeline groups the 11,642 records by observation year. Distinct IDs are retained even when coordinates repeat. The [USGS sightings animation](https://www.usgs.gov/media/images/reported-lionfish-sightings-animated-map-1985-2020) inspired the project. We used wanted to use a similar basemap image in our visualization, so we used GPT 6.2 to search for a clean copy where we could drop datapoints which were easy to see. The basemap is clipped from [Natural Earth 1:50m land](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/).
+The sightings come from the [USGS Nonindigenous Aquatic Species database](https://nas.er.usgs.gov/queries/factsheet.aspx?SpeciesID=963) via the [GCOOS ArcGIS layer](https://www.arcgis.com/home/item.html?id=fc6169aa4b39413fb9cca40bb81b57b3). The timeline groups the 11,642 records by observation year. Distinct IDs are retained even when coordinates repeat. The [USGS sightings animation](https://www.usgs.gov/media/images/reported-lionfish-sightings-animated-map-1985-2020) inspired the project. We wanted to use a similar basemap image in our visualization, so we used GPT-6.2 to search for a clean copy where we could drop datapoints which were easy to see. The basemap is clipped from [Natural Earth 1:50m land](https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/).
 
 Each sighting has a source record `id`, observation `year`, `latitude` and `longitude` in decimal degrees, a `locality` description, and a coordinate `accuracy` label. Sample records:
 
