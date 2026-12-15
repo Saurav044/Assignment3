@@ -2,7 +2,7 @@
 
 **CMSC471 · Assignment 3 · Canvas Group 13**  
 **Team:** Saurav Pandey, John Du, Manato Nakatani  
-**Live demo:** [GitHub Pages URL] 
+**Live demo:** (https://saurav044.github.io/Assignment3/)
 
 ## Project overview
 
